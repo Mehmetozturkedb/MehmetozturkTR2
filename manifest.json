@@ -4,6 +4,7 @@ import sys
 from urllib.request import urlopen, Request
 from urllib.parse import urljoin
 
+# Kaynak Manifestler
 MANIFEST_URLS = [
     "https://falsisdev.github.io/anthology/manifest.json",
     "https://repo.bigbullapp.com/nuvio/manifest.json",
@@ -82,6 +83,7 @@ def fix_urls(scraper, base_url):
     return scraper
 
 def clean_name(name):
+    # Isimlerin sonundaki [repo_adi] gibi etiketleri temizler
     return re.sub(r'\s*\[.*?\]', '', name).strip()
 
 def slug(s):
@@ -109,8 +111,10 @@ def build_manifest():
                 fix_urls(s, url)
                 collected.append(s)
 
+    # 1. Filtreleme (Anime, Hintce, Turkce olmayanlari at)
     filtered = [s for s in collected if should_keep(s)]
 
+    # 2. Ayni isimde olanlari tekilleştirme (Deduplication)
     unique_scrapers = []
     seen_names = set()
     
@@ -120,12 +124,13 @@ def build_manifest():
         name_key = base_name.lower()
         
         if name_key in seen_names:
-            continue
+            continue # Bu isim daha once eklendiyse atla
             
         seen_names.add(name_key)
         s["name"] = base_name 
         unique_scrapers.append(s)
 
+    # 3. ID cakismalarini cozme
     used_ids = set()
     final = []
     
@@ -144,7 +149,7 @@ def build_manifest():
         s["id"] = candidate_id
         final.append(s)
 
-    # İŞTE BURAYI EKLEDİK: Sağlayıcıları isimlerine göre A'dan Z'ye sıralar
+    # 4. ALFABETIK SIRALAMA (A'dan Z'ye)
     final.sort(key=lambda x: x.get("name", "").lower())
 
     return {
