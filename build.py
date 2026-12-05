@@ -4,8 +4,11 @@ import sys
 from urllib.request import urlopen, Request
 from urllib.parse import urljoin
 
-# YENİ SAĞLAYICI EKLEMEK İÇİN BURAYI DÜZENLEYİN
+# =====================================================================
+# YENİ SAĞLAYICI (DEPO) EKLEMEK İÇİN BURAYI DÜZENLEYİN
+# =====================================================================
 MANIFEST_URLS = [
+    # Orijinal 7 Depo
     "https://falsisdev.github.io/anthology/manifest.json",
     "https://repo.bigbullapp.com/nuvio/manifest.json",
     "https://raw.githubusercontent.com/onrcvndev/nuvio-plugin-tr/main/manifest.json",
@@ -14,9 +17,12 @@ MANIFEST_URLS = [
     "https://burhanb3.github.io/nuvio-tr-hd/manifest.json",
     "https://raw.githubusercontent.com/Wekmed/nuvio/refs/heads/main/manifest.json",
     
-    # --- YENİ EKLENEN ESKİ DİZİ ARŞİV DEPOLARI ---
+    # Yeni Eklenen Topluluk ve Arşiv Depoları
     "https://izlelan.com/manifest.json",
     "https://nuvio.ayruki.workers.dev/manifest.json",
+    "https://nuviotr.github.io/manifest.json",
+    
+    # --- BURADAN SONRA YENİ DEPO EKLEYEBİLİRSİNİZ ---
 ]
 
 OUTPUT_FILE = "manifest.json"
@@ -61,6 +67,7 @@ def is_hindi_only(scraper):
     return has_hi
 
 def should_keep(scraper):
+    # Sadece Anime ve sadece Hintçe olanları at, geri kalan her şeyi tut.
     if is_anime(scraper):
         return False
     if is_hindi_only(scraper):
@@ -76,6 +83,7 @@ def fix_urls(scraper, base_url):
     return scraper
 
 def clean_name(name):
+    # Isimlerin sonundaki [repo_adi] gibi etiketleri temizler
     return re.sub(r'\s*\[.*?\]', '', name).strip()
 
 def slug(s):
@@ -104,23 +112,26 @@ def build_manifest():
                 fix_urls(s, url)
                 collected.append(s)
 
+    # 1. Filtreleme (Anime ve Hintçe olanları at)
     filtered = [s for s in collected if should_keep(s)]
 
+    # 2. İsim Tekilleştirme (Aynı isimde olanları sadece 1 kez ekle)
     unique_scrapers = []
     seen_names = set()
     
     for s in filtered:
         name = s.get("name") or s.get("title") or "scraper"
         base_name = clean_name(name)
-        name_key = base_name.lower()
+        name_key = base_name.lower() # İsimleri küçük harfe çevirip karşılaştır
         
         if name_key in seen_names:
-            continue
+            continue # Eğer bu isim daha önce eklendiyse bu sağlayıcıyı atla
             
         seen_names.add(name_key)
         s["name"] = base_name 
         unique_scrapers.append(s)
 
+    # 3. ID Çakışmalarını Çözme
     used_ids = set()
     final = []
     
@@ -139,8 +150,10 @@ def build_manifest():
         s["id"] = candidate_id
         final.append(s)
 
+    # 4. ALFABETİK SIRALAMA (A'dan Z'ye)
     final.sort(key=lambda x: x.get("name", "").lower())
 
+    # 5. Manifest Dosyasını Oluşturma
     return {
         "name": "MEHMET ÖZTÜRK TR",
         "version": "1.0.0",
