@@ -4,12 +4,7 @@ import sys
 from urllib.request import urlopen, Request
 from urllib.parse import urljoin
 
-# =====================================================================
-# YENİ SAĞLAYICI (DEPO) EKLEMEK İÇİN BURAYI DÜZENLEYİN
-# Tırnak işaretleri (" ") arasına yeni deponun manifest linkini ekleyin.
-# Örnek: "https://ornek-site.com/manifest.json",
-# Her satırın sonunda MUTLAKA virgül (,) olduğundan emin olun.
-# =====================================================================
+# YENİ SAĞLAYICI EKLEMEK İÇİN BURAYI DÜZENLEYİN
 MANIFEST_URLS = [
     "https://falsisdev.github.io/anthology/manifest.json",
     "https://repo.bigbullapp.com/nuvio/manifest.json",
@@ -18,11 +13,7 @@ MANIFEST_URLS = [
     "https://raw.githubusercontent.com/mooncrown04/nuviotr/refs/heads/main/manifest.json",
     "https://burhanb3.github.io/nuvio-tr-hd/manifest.json",
     "https://raw.githubusercontent.com/Wekmed/nuvio/refs/heads/main/manifest.json",
-    
-    # --- YENİ DEPOLARI BURAYA EKLEYİN ---
-    # "https://yeni-depo-linki-buraya-gelecek/manifest.json",
 ]
-# =====================================================================
 
 OUTPUT_FILE = "manifest.json"
 ANIME_KEYWORDS = ["anime", "manga", "ani"]
@@ -105,7 +96,6 @@ def build_manifest():
         if url in seen_urls:
             continue
         seen_urls.add(url)
-        print(f"[INFO] Fetching: {url}")
         m = download_json(url)
         if not m:
             continue
@@ -120,13 +110,8 @@ def build_manifest():
                 fix_urls(s, url)
                 collected.append(s)
 
-    print(f"[INFO] Toplam çekilen sağlayıcı: {len(collected)}")
-
-    # Filtreleme (Anime, Hintçe ve Türkçe olmayanları at)
     filtered = [s for s in collected if should_keep(s)]
-    print(f"[INFO] Filtreleme sonrası kalan: {len(filtered)}")
 
-    # Aynı isimde olanları tekilleştirme (Deduplication)
     unique_scrapers = []
     seen_names = set()
     
@@ -136,15 +121,12 @@ def build_manifest():
         name_key = base_name.lower()
         
         if name_key in seen_names:
-            continue # Bu isim daha önce eklendiyse atla
+            continue
             
         seen_names.add(name_key)
         s["name"] = base_name 
         unique_scrapers.append(s)
 
-    print(f"[INFO] Tekilleştirme sonrası kalan: {len(unique_scrapers)}")
-
-    # ID çakışmalarını çözme
     used_ids = set()
     final = []
     
@@ -163,11 +145,11 @@ def build_manifest():
         s["id"] = candidate_id
         final.append(s)
 
-    # ALFABETİK SIRALAMA (A'dan Z'ye)
     final.sort(key=lambda x: x.get("name", "").lower())
 
+    # BURADAKİ İSMİ DEĞİŞTİRDİK
     return {
-        "name": "Combined Nuvio Repository",
+        "name": "MehmetozturktrTR",
         "version": "1.0.0",
         "author": "combiner",
         "description": "Merged Turkish movie and TV providers (Deduplicated, Filtered & Sorted).",
@@ -179,7 +161,7 @@ if __name__ == "__main__":
         m = build_manifest()
         with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
             json.dump(m, f, ensure_ascii=False, indent=2)
-        print(f"[OK] Başarıyla {OUTPUT_FILE} oluşturuldu. Toplam {len(m['scrapers'])} sağlayıcı var.")
+        print(f"[OK] wrote {OUTPUT_FILE} with {len(m['scrapers'])} scrapers")
     except Exception as e:
         print(f"[ERROR] {e}", file=sys.stderr)
         sys.exit(1)
