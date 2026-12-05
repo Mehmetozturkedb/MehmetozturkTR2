@@ -4,6 +4,7 @@ import sys
 from urllib.request import urlopen, Request
 from urllib.parse import urljoin
 
+# YENİ SAĞLAYICI EKLEMEK İÇİN BURAYI DÜZENLEYİN
 MANIFEST_URLS = [
     "https://falsisdev.github.io/anthology/manifest.json",
     "https://repo.bigbullapp.com/nuvio/manifest.json",
@@ -12,6 +13,10 @@ MANIFEST_URLS = [
     "https://raw.githubusercontent.com/mooncrown04/nuviotr/refs/heads/main/manifest.json",
     "https://burhanb3.github.io/nuvio-tr-hd/manifest.json",
     "https://raw.githubusercontent.com/Wekmed/nuvio/refs/heads/main/manifest.json",
+    
+    # --- YENİ EKLENEN ESKİ DİZİ ARŞİV DEPOLARI ---
+    "https://izlelan.com/manifest.json",
+    "https://nuvio.ayruki.workers.dev/manifest.json",
 ]
 
 OUTPUT_FILE = "manifest.json"
@@ -53,11 +58,9 @@ def is_hindi_only(scraper):
         return True
     t = text_of(scraper)
     has_hi = any(kw in t for kw in HINDI_KEYWORDS)
-    # Türkçe kelimesi geçmese bile Hintçe ise at
     return has_hi
 
 def should_keep(scraper):
-    # Sadece Anime ve sadece Hintçe olanları at, geri kalan her şeyi tut.
     if is_anime(scraper):
         return False
     if is_hindi_only(scraper):
@@ -86,6 +89,7 @@ def build_manifest():
         if url in seen_urls:
             continue
         seen_urls.add(url)
+        print(f"[INFO] Fetching: {url}")
         m = download_json(url)
         if not m:
             continue
@@ -100,7 +104,6 @@ def build_manifest():
                 fix_urls(s, url)
                 collected.append(s)
 
-    # Sadece anime ve hintçe olanları eliyoruz. Türkçe olmayanları da tutuyoruz ki sağlayıcı kaçmasın.
     filtered = [s for s in collected if should_keep(s)]
 
     unique_scrapers = []
