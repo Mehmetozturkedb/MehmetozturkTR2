@@ -4,7 +4,6 @@ import sys
 from urllib.request import urlopen, Request
 from urllib.parse import urljoin
 
-# YENİ SAĞLAYICI EKLEMEK İÇİN BURAYI DÜZENLEYİN
 MANIFEST_URLS = [
     "https://falsisdev.github.io/anthology/manifest.json",
     "https://repo.bigbullapp.com/nuvio/manifest.json",
@@ -18,7 +17,6 @@ MANIFEST_URLS = [
 OUTPUT_FILE = "manifest.json"
 ANIME_KEYWORDS = ["anime", "manga", "ani"]
 HINDI_KEYWORDS = ["hindi", "bollywood", "hint"]
-TR_KEYWORDS = ["türk", "turk", "turkce", "tr dublaj", "tr altyazi", "tr sub", "altyazili"]
 
 def download_json(url):
     try:
@@ -55,22 +53,14 @@ def is_hindi_only(scraper):
         return True
     t = text_of(scraper)
     has_hi = any(kw in t for kw in HINDI_KEYWORDS)
-    has_tr = any(kw in t for kw in TR_KEYWORDS) or any(l.startswith("tr") for l in langs)
-    return has_hi and not has_tr
-
-def has_turkish(scraper):
-    langs = get_languages(scraper)
-    if langs and not any(l.startswith("tr") for l in langs):
-        return False
-    t = text_of(scraper)
-    return any(kw in t for kw in TR_KEYWORDS)
+    # Türkçe kelimesi geçmese bile Hintçe ise at
+    return has_hi
 
 def should_keep(scraper):
+    # Sadece Anime ve sadece Hintçe olanları at, geri kalan her şeyi tut.
     if is_anime(scraper):
         return False
     if is_hindi_only(scraper):
-        return False
-    if not has_turkish(scraper):
         return False
     return True
 
@@ -110,6 +100,7 @@ def build_manifest():
                 fix_urls(s, url)
                 collected.append(s)
 
+    # Sadece anime ve hintçe olanları eliyoruz. Türkçe olmayanları da tutuyoruz ki sağlayıcı kaçmasın.
     filtered = [s for s in collected if should_keep(s)]
 
     unique_scrapers = []
@@ -147,12 +138,11 @@ def build_manifest():
 
     final.sort(key=lambda x: x.get("name", "").lower())
 
-    # DEPO ADI BURADA GÜNCELLENDİ
     return {
         "name": "MEHMET ÖZTÜRK TR",
         "version": "1.0.0",
         "author": "combiner",
-        "description": "Merged Turkish movie and TV providers (Deduplicated, Filtered & Sorted).",
+        "description": "Merged Turkish movie and TV providers.",
         "scrapers": final,
     }
 
