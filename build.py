@@ -147,9 +147,9 @@ def build_manifest():
 
     final.sort(key=lambda x: x.get("name", "").lower())
 
-    # BURADAKİ İSMİ DEĞİŞTİRDİK
+    # DEPO ADI BURADA GÜNCELLENDİ
     return {
-        "name": "MehmetozturktrTR",
+        "name": "MEHMET ÖZTÜRK TR",
         "version": "1.0.0",
         "author": "combiner",
         "description": "Merged Turkish movie and TV providers (Deduplicated, Filtered & Sorted).",
