@@ -68,6 +68,19 @@
       ]
     },
     {
+      "id": "ace",
+      "name": "Ace",
+      "description": "Film • Dizi",
+      "version": "1.14.644",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "https://izlelan.com/providers/ace.js",
+      "enabled": true
+    },
+    {
       "id": "altiyuzaltmisaltifilm",
       "name": "AltiYuzAltmisAltiFilm",
       "description": "Türkçe Dublaj ve Altyazılı Film izle",
@@ -398,6 +411,19 @@
       ]
     },
     {
+      "id": "bogard",
+      "name": "Bogard",
+      "description": "Film • Dizi",
+      "version": "1.14.644",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "https://izlelan.com/providers/bogard.js",
+      "enabled": true
+    },
+    {
       "id": "buzfilmizle3",
       "name": "BuzFilmizle3",
       "description": "BuzFilmizle3 Turkce dublaj ve altyazili film arsivi (FirePlayer HLS).",
@@ -498,6 +524,31 @@
       "contentLanguage": [
         "tr"
       ]
+    },
+    {
+      "id": "clover",
+      "name": "Clover",
+      "description": "Film • Dizi",
+      "version": "1.14.644",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "https://izlelan.com/providers/clover.js",
+      "enabled": true
+    },
+    {
+      "id": "crocodile",
+      "name": "Crocodile",
+      "description": "Dizi",
+      "version": "1.14.644",
+      "author": "izlelan",
+      "supportedTypes": [
+        "tv"
+      ],
+      "filename": "https://izlelan.com/providers/crocodile.js",
+      "enabled": true
     },
     {
       "id": "ddizi",
@@ -1332,6 +1383,32 @@
       ]
     },
     {
+      "id": "doflamingo",
+      "name": "Doflamingo",
+      "description": "Film • Dizi",
+      "version": "1.14.644",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "https://izlelan.com/providers/doflamingo.js",
+      "enabled": true
+    },
+    {
+      "id": "dragon",
+      "name": "Dragon",
+      "description": "Film • Dizi",
+      "version": "1.14.644",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "https://izlelan.com/providers/dragon.js",
+      "enabled": true
+    },
+    {
       "id": "dramadizilerim",
       "name": "DramaDizilerim",
       "description": "DramaDizilerim dikey mini diziler ve kisa dramalar (HLS/MP4).",
@@ -1389,6 +1466,19 @@
       "contentLanguage": [
         "tr"
       ]
+    },
+    {
+      "id": "enel",
+      "name": "Enel",
+      "description": "Film • Dizi",
+      "version": "1.14.644",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "https://izlelan.com/providers/enel.js",
+      "enabled": true
     },
     {
       "id": "filmekseni_2",
@@ -1748,6 +1838,44 @@
       ]
     },
     {
+      "id": "garling",
+      "name": "Garling",
+      "description": "Film • Dizi",
+      "version": "1.14.644",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "https://izlelan.com/providers/garling.js",
+      "enabled": true
+    },
+    {
+      "id": "garp",
+      "name": "Garp",
+      "description": "Film",
+      "version": "1.14.644",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie"
+      ],
+      "filename": "https://izlelan.com/providers/garp.js",
+      "enabled": true
+    },
+    {
+      "id": "gorosei",
+      "name": "Gorosei",
+      "description": "Film • Dizi",
+      "version": "1.14.644",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "https://izlelan.com/providers/gorosei.js",
+      "enabled": true
+    },
+    {
       "id": "hdfilmcehennemi",
       "name": "HDFilmCehennemi",
       "description": "HDFilmCehennemi (hdfilmcehennemi.nl) 1080p CloseLoad Çift Ses (TR Dublaj / Orijinal) ve Türkçe altyazılı film arşivi.",
@@ -1971,6 +2099,32 @@
       ]
     },
     {
+      "id": "hiriluk",
+      "name": "Hiriluk",
+      "description": "Film • Dizi",
+      "version": "1.14.644",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "https://izlelan.com/providers/hiriluk.js",
+      "enabled": true
+    },
+    {
+      "id": "imu",
+      "name": "Imu",
+      "description": "Film • Dizi",
+      "version": "1.14.644",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "https://izlelan.com/providers/imu.js",
+      "enabled": true
+    },
+    {
       "id": "inattvdizi",
       "name": "InatTV Dizi",
       "description": "InatTV yabanci, yerli ve platform dizileri katalogu (imzali liste + AES cozumleyici, HLS).",
@@ -2070,6 +2224,32 @@
       ]
     },
     {
+      "id": "jinbe",
+      "name": "Jinbe",
+      "description": "Film • Dizi",
+      "version": "1.14.644",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "https://izlelan.com/providers/jinbe.js",
+      "enabled": true
+    },
+    {
+      "id": "joyboy",
+      "name": "JoyBoy",
+      "description": "Film • Dizi",
+      "version": "1.14.644",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "https://izlelan.com/providers/joyboy.js",
+      "enabled": true
+    },
+    {
       "id": "justflix",
       "name": "JustFlix",
       "description": "JustFlix - TR dublaj ve orijinal ses, TR/EN altyazılı dizi kaynakları",
@@ -2090,6 +2270,19 @@
       "logo": "https://www.google.com/s2/favicons?domain=diziyou.love&sz=128"
     },
     {
+      "id": "kalgara",
+      "name": "Kalgara",
+      "description": "Film • Dizi",
+      "version": "1.14.644",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "https://izlelan.com/providers/kalgara.js",
+      "enabled": true
+    },
+    {
       "id": "kanald",
       "name": "KanalD",
       "description": "Kanal D dizi ve program arşivi; duhnet.tv HLS akışları.",
@@ -2107,6 +2300,19 @@
       "contentLanguage": [
         "tr"
       ]
+    },
+    {
+      "id": "katakuri",
+      "name": "Katakuri",
+      "description": "Film • Dizi",
+      "version": "1.14.644",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "https://izlelan.com/providers/katakuri.js",
+      "enabled": true
     },
     {
       "id": "kmmovies",
@@ -2205,6 +2411,18 @@
         "tr"
       ],
       "supportsExternalPlayer": true
+    },
+    {
+      "id": "kuzan",
+      "name": "Kuzan",
+      "description": "Film",
+      "version": "1.14.644",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie"
+      ],
+      "filename": "https://izlelan.com/providers/kuzan.js",
+      "enabled": true
     },
     {
       "id": "liderfilmizle",
@@ -2317,6 +2535,19 @@
       ],
       "limited": false,
       "disabledPlatforms": []
+    },
+    {
+      "id": "mihawk",
+      "name": "Mihawk",
+      "description": "Film • Dizi",
+      "version": "1.14.644",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "https://izlelan.com/providers/mihawk.js",
+      "enabled": true
     },
     {
       "id": "minidiziizle",
@@ -2578,6 +2809,19 @@
       "supportsExternalPlayer": false
     },
     {
+      "id": "noland",
+      "name": "Noland",
+      "description": "Film • Dizi",
+      "version": "1.14.644",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "https://izlelan.com/providers/noland.js",
+      "enabled": true
+    },
+    {
       "id": "nowtv",
       "name": "NowTV",
       "description": "NowTV resmi dizi, program ve film arşivi; erbvr HLS akışları.",
@@ -2835,6 +3079,19 @@
       ]
     },
     {
+      "id": "rayleigh",
+      "name": "Rayleigh",
+      "description": "Film • Dizi",
+      "version": "1.14.644",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "https://izlelan.com/providers/rayleigh.js",
+      "enabled": true
+    },
+    {
       "id": "rec",
       "name": "Rec",
       "description": "En yeni dizileri güvenli ve hızlı şekilde sunar.",
@@ -2875,6 +3132,19 @@
       ]
     },
     {
+      "id": "roger",
+      "name": "Roger",
+      "description": "Film • Dizi",
+      "version": "1.14.644",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "https://izlelan.com/providers/roger.js",
+      "enabled": true
+    },
+    {
       "id": "roketdizi",
       "name": "RoketDizi",
       "description": "RoketDizi - Turkce dublaj ve altyazili yabanci dizi ve filmler (pichive HLS).",
@@ -2895,6 +3165,30 @@
       ]
     },
     {
+      "id": "ryuma",
+      "name": "Ryuma",
+      "description": "Film",
+      "version": "1.14.644",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie"
+      ],
+      "filename": "https://izlelan.com/providers/ryuma.js",
+      "enabled": true
+    },
+    {
+      "id": "saul",
+      "name": "Saul",
+      "description": "Dizi",
+      "version": "1.14.644",
+      "author": "izlelan",
+      "supportedTypes": [
+        "tv"
+      ],
+      "filename": "https://izlelan.com/providers/saul.js",
+      "enabled": true
+    },
+    {
       "id": "selcukflix",
       "name": "SelcukFlix",
       "description": "SelcukFlix - Turkce dublaj/altyazili film ve diziler; PBKDF2+SHA512 player token -> HLS master.",
@@ -2913,6 +3207,18 @@
       "contentLanguage": [
         "tr"
       ]
+    },
+    {
+      "id": "sengoku",
+      "name": "Sengoku",
+      "description": "Dizi",
+      "version": "1.14.644",
+      "author": "izlelan",
+      "supportedTypes": [
+        "tv"
+      ],
+      "filename": "https://izlelan.com/providers/sengoku.js",
+      "enabled": true
     },
     {
       "id": "setfilmizle_2",
@@ -3003,6 +3309,32 @@
       "contentLanguage": [
         "tr"
       ]
+    },
+    {
+      "id": "shanks",
+      "name": "Shanks",
+      "description": "Film • Dizi",
+      "version": "1.14.644",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "https://izlelan.com/providers/shanks.js",
+      "enabled": true
+    },
+    {
+      "id": "shiki",
+      "name": "Shiki",
+      "description": "Film • Dizi",
+      "version": "1.14.644",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "https://izlelan.com/providers/shiki.js",
+      "enabled": true
     },
     {
       "id": "shortizle",
@@ -3182,6 +3514,19 @@
       ]
     },
     {
+      "id": "teach",
+      "name": "Teach",
+      "description": "Film • Dizi",
+      "version": "1.14.644",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "https://izlelan.com/providers/teach.js",
+      "enabled": true
+    },
+    {
       "id": "thugtv",
       "name": "ThugTV",
       "version": "1.0.3",
@@ -3219,6 +3564,19 @@
       "contentLanguage": [
         "tr"
       ]
+    },
+    {
+      "id": "toki",
+      "name": "Toki",
+      "description": "Film • Dizi",
+      "version": "1.14.644",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "https://izlelan.com/providers/toki.js",
+      "enabled": true
     },
     {
       "id": "trdiziizle_2",
@@ -3334,6 +3692,20 @@
       "contentLanguage": [
         "tr"
       ]
+    },
+    {
+      "id": "turkdizi",
+      "name": "TurkDizi",
+      "description": "Test Aşamasında",
+      "version": "1.14.644",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "series",
+        "tv"
+      ],
+      "filename": "https://izlelan.com/providers/turkdizi.js",
+      "enabled": true
     },
     {
       "id": "tv2",
@@ -3454,6 +3826,19 @@
       "contentLanguage": [
         "tr"
       ]
+    },
+    {
+      "id": "urouge",
+      "name": "Urouge",
+      "description": "Film • Dizi",
+      "version": "1.14.644",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "https://izlelan.com/providers/urouge.js",
+      "enabled": true
     },
     {
       "id": "venusfilmizle",
@@ -3714,6 +4099,18 @@
         "tr"
       ],
       "supportsExternalPlayer": true
+    },
+    {
+      "id": "xebec",
+      "name": "Xebec",
+      "description": "Film",
+      "version": "1.14.644",
+      "author": "izlelan",
+      "supportedTypes": [
+        "movie"
+      ],
+      "filename": "https://izlelan.com/providers/xebec.js",
+      "enabled": true
     },
     {
       "id": "yabancidizi_2",
