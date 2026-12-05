@@ -5,25 +5,6 @@
   "description": "Merged Turkish movie and TV providers.",
   "scrapers": [
     {
-      "id": "aoneroom",
-      "name": "123Movies",
-      "version": "1.0.1",
-      "description": "aoneroom altyapısı; 1080p'ye kadar MP4, SRT altyazı",
-      "filename": "https://raw.githubusercontent.com/justemir84/nuvio-dexter-plugin/main/providers/aoneroom.js",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "enabled": true,
-      "hasSettings": false,
-      "formats": [
-        "mp4"
-      ],
-      "contentLanguage": [
-        "en"
-      ]
-    },
-    {
       "id": "4khdclub",
       "name": "4KHD Club",
       "version": "1.2.1",
@@ -344,25 +325,6 @@
         "mp4"
       ],
       "logo": "https://bigbullapp.github.io/assets/icons/belgeselx.png",
-      "contentLanguage": [
-        "tr"
-      ]
-    },
-    {
-      "id": "bicaps",
-      "name": "BiCaps",
-      "description": "BiCaps - Turkce dublaj ve altyazili film arsivi (vidmoly + popcornvakti HLS).",
-      "version": "1.0.22",
-      "author": "bigbull",
-      "supportedTypes": [
-        "movie"
-      ],
-      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/bicaps.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "logo": "https://bigbullapp.github.io/assets/icons/bicaps.png",
       "contentLanguage": [
         "tr"
       ]
@@ -3975,26 +3937,6 @@
       ]
     },
     {
-      "id": "vixsrc",
-      "name": "VixSrc",
-      "version": "1.0.4",
-      "description": "İtalyanca/İngilizce çift sesli HLS; 6+ dilde VTT altyazı",
-      "filename": "https://raw.githubusercontent.com/justemir84/nuvio-dexter-plugin/main/providers/vixsrc.js",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "enabled": true,
-      "hasSettings": false,
-      "formats": [
-        "m3u8"
-      ],
-      "contentLanguage": [
-        "en",
-        "it"
-      ]
-    },
-    {
       "id": "webdramaturkey",
       "name": "WebDramaTurkey",
       "description": "Çin ve Kore dizi ve filmleri, donghua",
@@ -4246,24 +4188,6 @@
         "stream"
       ],
       "supportsExternalPlayer": true
-    },
-    {
-      "id": "yts",
-      "name": "YTS",
-      "version": "1.2.0",
-      "description": "YTS torrent provider (magnet, debrid gerektirir)",
-      "filename": "https://raw.githubusercontent.com/justemir84/nuvio-dexter-plugin/main/providers/yts.js",
-      "supportedTypes": [
-        "movie"
-      ],
-      "enabled": true,
-      "hasSettings": false,
-      "formats": [
-        "mp4"
-      ],
-      "contentLanguage": [
-        "en"
-      ]
     },
     {
       "id": "zdizi",
